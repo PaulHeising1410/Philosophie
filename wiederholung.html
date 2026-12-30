@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiederholung – Kursbuch Theoretische Philosophie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<nav class="sitenav" aria-label="Seitennavigation"><a class="brand" href="index.html">Kursbuch Theoretische Philosophie</a><a href="index.html">Übersicht</a><a href="wiederholung.html" aria-current="page">Wiederholung</a><a href="lexikon.html">Lexikon</a></nav>
+<header class="wrap rev-head">
+  <h1>Wiederholung</h1>
+  <p class="lead">Frische Gelerntes in kleinen Spielen auf. Der Stoff umfasst alle bereits freigeschalteten Einheiten.</p>
+  <div class="stats" id="stats"></div>
+  <div class="scope" id="scope"></div>
+</header>
+<main class="wrap">
+  <div class="games" role="group" aria-label="Spiele">
+    <button class="game" type="button" data-game="quiz" aria-pressed="false"><strong>Blitzquiz</strong><span>Zehn Fragen, Serien geben Bonuspunkte.</span></button>
+    <button class="game" type="button" data-game="tf" aria-pressed="false"><strong>Wahr oder falsch</strong><span>45 Sekunden, so viele Aussagen wie möglich.</span></button>
+    <button class="game" type="button" data-game="memory" aria-pressed="false"><strong>Memory</strong><span>Begriffe und Erklärungen zusammenführen.</span></button>
+    <button class="game" type="button" data-game="cards" aria-pressed="false"><strong>Karteikarten</strong><span>Mit drei Boxen: Schwieriges kommt öfter.</span></button>
+  </div>
+  <section class="stage" id="stage" aria-live="polite"><p class="hint">Wähle oben ein Spiel.</p></section>
+</main>
+<script src="store.js"></script>
+<script src="data.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

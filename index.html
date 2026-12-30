@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kursbuch Theoretische Philosophie</title>
+<meta name="description" content="Ein Kurs in 14 Einheiten: Einführung in die Theoretische Philosophie mit Übungen, Selbsttests und Wiederholung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Seitennavigation"><a class="brand" href="index.html">Kursbuch Theoretische Philosophie</a><a href="index.html" aria-current="page">Übersicht</a><a href="wiederholung.html">Wiederholung</a><a href="lexikon.html">Lexikon</a></nav>
+
+<header class="cover">
+  <svg class="orn" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#F5C400" stroke-width="1.4">
+    <circle cx="260" cy="150" r="130" opacity=".35"/><circle cx="260" cy="150" r="96" opacity=".5"/><circle cx="260" cy="150" r="60" opacity=".7"/>
+    <circle cx="260" cy="150" r="24" fill="#F5C400" stroke="none"/>
+    <path d="M130 150H390M260 20V280" opacity=".35"/><path d="M168 58L352 242M352 58L168 242" opacity=".2"/>
+    <circle cx="130" cy="150" r="6" fill="#F5C400" stroke="none"/><circle cx="260" cy="280" r="6" fill="#F5C400" stroke="none"/>
+  </svg>
+  <div class="wrap cover-in">
+    <p class="kicker">Ein Lehrbuch in 14 Einheiten</p>
+    <h1>Theoretische<br>Philosophie</h1>
+    <p class="sub">Von der Logik über Wissen, Sprache und Wirklichkeit bis zum Geist.</p>
+    <p class="meta"><span><b>6</b> Teile</span><span><b>14</b> Kapitel</span><span>mit Übungen, Selbsttests und Wiederholung</span></p>
+  </div>
+</header>
+
+<header class="wrap top">
+  <h2 class="stand">Wo du gerade stehst</h2>
+  <p class="lead">14 Einheiten, etwa drei bis vier Stunden pro Woche. Hier siehst du, wo du gerade bist, was danach kommt und was du schon geschafft hast.</p>
+
+  <div class="gauge">
+    <div class="row"><span>Gesamtfortschritt</span><span id="pct">0 %</span></div>
+    <div class="bar" role="progressbar" aria-label="Gesamtfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barwrap"><i id="bar"></i></div>
+    <p id="gaugetext"></p>
+  </div>
+
+  <ol class="line" id="line" aria-label="Strecke mit 14 Einheiten"></ol>
+  <p class="legend">Ausgefüllt: abgeschlossen. Gelb: aktuell. Leer: geplant.</p>
+
+  <div class="next" id="next"></div>
+
+  <div class="faden">
+    <strong>Der rote Faden</strong>
+    <p style="margin:0">Zuerst lernst du, wie man philosophisch arbeitet (Phase 1). Mit diesen Werkzeugen fragst du, was Wissen ist (2), wie Sprache funktioniert (3), was es gibt (4) und was der Geist ist (5). Zum Schluss geht es um Wissenschaft und darum, wie alles zusammenhängt (6). Bei jeder Einheit steht, woran sie anknüpft und wohin sie führt.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="toc-h">Inhaltsverzeichnis</h2>
+  <p class="toc-sub">Sechs Teile, vierzehn Kapitel. Ein Kapitel entspricht einer Woche.</p>
+  <section id="units" aria-label="Einheiten"></section>
+
+  <section class="sec" id="tools" aria-labelledby="toolsh">
+    <h2 id="toolsh">Üben und Nachschlagen</h2>
+    <div class="tools">
+      <a class="tool big" href="wiederholung.html"><strong>Wiederholung</strong><span id="revtext">Vier kleine Spiele, um Gelerntes aufzufrischen: Blitzquiz, Wahr oder falsch, Memory und Karteikarten.</span></a>
+      <a class="tool" href="lexikon.html"><strong>Lexikon</strong><span id="lextext">Begriffe nachschlagen.</span></a>
+      <a class="tool" href="#backup"><strong>Fortschritt sichern</strong><span>Auf ein anderes Gerät übertragen.</span></a>
+    </div>
+  </section>
+
+  <section class="sec" id="backup" aria-labelledby="backuph">
+    <h2 id="backuph">Fortschritt sichern und übertragen</h2>
+    <p class="backup-note">Dein Fortschritt liegt nur in diesem Browser auf diesem Gerät. Mit „Sichern“ lädst du eine kleine Datei herunter, mit „Laden“ spielst du sie auf einem anderen Gerät oder Browser wieder ein. Löschst du die Browserdaten der Seite, ist der Fortschritt weg, deshalb lohnt sich ab und zu eine Sicherung.</p>
+    <div class="backup">
+      <button class="btn primary" type="button" id="export">Sichern</button>
+      <button class="btn" type="button" id="importbtn">Laden</button>
+      <input type="file" id="importfile" accept="application/json,.json" hidden>
+    </div>
+    <p class="backup-note" id="backupmsg" role="status"></p>
+  </section>
+  <p class="foot" style="padding:1rem 0 3rem;color:var(--muted);font-size:.9rem">Inhalte anhand von Primärtexten und Fachliteratur geprüft. Quellcode und Anleitung zum Erweitern stehen in der README des Repositories.</p>
+</main>
+
+<script src="store.js"></script>
+<script src="progress.js"></script>
+<script src="data.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

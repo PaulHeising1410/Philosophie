@@ -1,0 +1,55 @@
+/* ===== Buchlayout: Papierton, Serifenschrift, Titelblatt, Teile und Kapitel ===== */
+:root{
+  --bg:#F5F0E4; --surface:#FFFCF5; --line:#D8CDB6; --tint:#ECE4D1; --muted:#5A6577;
+  --ink:#14263F; --f-serif:'Literata',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1B2D;--surface:#16273D;--line:#2C4059;--tint:#1A2E48;--muted:#9DB0C6}
+}
+body{background-image:radial-gradient(circle at 20% 0,rgba(245,196,0,.07),transparent 40%)}
+h1,h2,h3{font-family:var(--f-serif);letter-spacing:-.005em}
+.sitenav{border-bottom:1px solid var(--line);max-width:none;padding:.7rem max(1.1rem,calc((100vw - 46rem)/2 + 1.1rem)) .6rem;background:var(--surface)}
+.sitenav .brand{font-family:var(--f-serif);font-weight:700}
+
+/* Titelblatt */
+.cover{background:var(--ink);color:#F5F0E4;position:relative;overflow:hidden;border-bottom:6px solid var(--signal)}
+.cover-in{padding-top:3.2rem;padding-bottom:3.4rem;position:relative;z-index:1}
+.cover .kicker{font:600 .85rem var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--signal);margin:0 0 1.2rem}
+.cover h1{font-size:clamp(2.6rem,10vw,4.6rem);font-weight:700;line-height:1.02;margin:0 0 1rem;color:#FFF}
+.cover .sub{font:italic 400 1.2rem/1.45 var(--f-serif);color:#D3DCE8;max-width:28rem;margin:0 0 1.6rem}
+.cover .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font:500 .92rem var(--f-ui);color:#B9C6D6;margin:0}
+.cover .meta b{color:#FFF}
+.cover svg.orn{position:absolute;right:-60px;top:-30px;width:min(420px,80vw);height:auto;opacity:.9;pointer-events:none}
+@media (max-width:560px){.cover svg.orn{opacity:.45;right:-120px}}
+
+/* Kopf der Übersicht */
+.top{padding-top:1.8rem}
+.top h2.stand{font-size:1.5rem;margin-bottom:.4rem}
+.top .lead{font-family:var(--f-serif);font-size:1.02rem;line-height:1.6}
+.gauge,.next,.faden{background:var(--surface)}
+.gauge{border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.faden{border:1px solid var(--line);border-left:5px solid var(--signal)!important;font-family:var(--f-serif);font-size:.98rem}
+.faden strong{font-family:var(--f-ui)}
+
+/* Inhaltsverzeichnis */
+.toc-h{font-size:1.9rem;margin:2.2rem 0 .2rem;text-align:left}
+.toc-sub{color:var(--muted);margin:0 0 .5rem}
+.phasegroup{margin:2.4rem 0 .6rem}
+.phasehead{border-bottom:0;padding:0 0 .9rem;margin:0 0 1.1rem;position:relative;display:grid;grid-template-columns:auto 1fr;gap:0 1rem;align-items:center}
+.phasehead::after{content:"";grid-column:1/-1;height:10px;margin-top:.8rem;border-top:2px solid var(--text);border-bottom:1px solid var(--text)}
+.phasehead .teil{grid-row:1/3;font:700 .8rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--on-signal);background:var(--signal);border-radius:4px;padding:.35rem .6rem;align-self:start;margin-top:.25rem}
+.phasehead h2{font-size:1.65rem}
+.phasehead p{grid-column:2;margin:.1rem 0 0;font:italic 400 .98rem var(--f-serif);color:var(--muted)}
+.phasehead .teil+h2{grid-column:2}
+.unit .ub h3,.unit .ub h2{font-family:var(--f-serif)}
+.unit .ub>*:first-child{}
+.unit .stn b{font-family:var(--f-serif)}
+.unit .ub .kap{display:block;font:600 .74rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.1rem}
+.unit.locked{opacity:.9}
+.tool{background:var(--surface)}
+.tool.big{background:var(--signal);color:var(--on-signal)}
+.sec h2{font-size:1.6rem}
+
+/* Lektion: Kapitelkopf-Anmutung */
+.hero h1{font-family:var(--f-serif)}
+.foot{font-family:var(--f-serif)}

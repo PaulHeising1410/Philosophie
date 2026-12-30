@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lexikon – Kursbuch Theoretische Philosophie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<nav class="sitenav" aria-label="Seitennavigation"><a class="brand" href="index.html">Kursbuch Theoretische Philosophie</a><a href="index.html">Übersicht</a><a href="wiederholung.html">Wiederholung</a><a href="lexikon.html" aria-current="page">Lexikon</a></nav>
+<main class="wrap">
+  <section class="lex" style="border-top:0;margin-top:0">
+    <h2>Begriffslexikon</h2>
+    <p class="sub">Wächst mit jeder Einheit. Suche nach einem Begriff oder einem Stichwort aus der Erklärung.</p>
+    <input type="search" id="q" placeholder="Begriff suchen …" aria-label="Begriff suchen">
+    <p class="count" id="lexcount" role="status"></p>
+    <dl id="lexlist"></dl>
+  </section>
+</main>
+<script src="data.js"></script>
+<script>
+(function(){
+  const LEX=window.COURSE.LEX.slice().sort(function(a,b){return a.t.localeCompare(b.t,'de');});
+  const esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  const q=document.getElementById('q');
+  function render(){
+    const t=(q.value||'').trim().toLowerCase();
+    const list=LEX.filter(function(e){return !t||e.t.toLowerCase().indexOf(t)>-1||e.d.toLowerCase().indexOf(t)>-1;});
+    document.getElementById('lexlist').innerHTML=list.map(function(e){
+      return '<dt>'+esc(e.t)+'<small><a href="einheit-'+String(e.u).padStart(2,'0')+'.html">Einheit '+e.u+'</a></small></dt><dd>'+esc(e.d)+'</dd>';
+    }).join('')||'<dd>Kein Treffer. Versuch einen kürzeren Suchbegriff.</dd>';
+    document.getElementById('lexcount').textContent=list.length+' von '+LEX.length+' Begriffen';
+  }
+  q.addEventListener('input',render);render();
+})();
+</script>
+</body>
+</html>
